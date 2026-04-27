@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuổi Thơ Dữ Dội - Đại sứ Văn hóa đọc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #1b4332;
+            --main-green: #2d6a4f;
+            --bright-green: #52b788;
+            --gold: #ffcf33;
+            --white: #ffffff;
+            --text-main: #2d3436;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #f8faf9;
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; }
+
+        header {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('nhan-vat.jpg') no-repeat top center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+
+        .hero-title { font-size: clamp(2.5rem, 10vw, 5rem); color: var(--gold); margin-bottom: 10px; text-shadow: 2px 4px 10px rgba(0,0,0,0.5); }
+        .hero-sub { font-size: clamp(1rem, 4vw, 1.5rem); margin-bottom: 25px; font-weight: 700; }
+
+        .section-header-bg {
+            background: linear-gradient(rgba(27, 67, 50, 0.8), rgba(27, 67, 50, 0.8)), url('nhan-vat.jpg') no-repeat top center/cover;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .section-title-custom { font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: 2px; }
+
+        section { padding: 20px 5%; max-width: 1250px; margin: auto; }
+
+        .card {
+            background: var(--white);
+            padding: clamp(20px, 5vw, 45px);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-bottom: 8px solid var(--bright-green);
+        }
+
+        .info-layout { display: flex; gap: 40px; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .bia-sach-container { flex: 1; min-width: 280px; max-width: 380px; }
+        .bia-sach-container img { width: 100%; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        
+        .info-details { flex: 1.5; min-width: 300px; display: grid; gap: 15px; }
+        .info-box { background: #f0f7f4; padding: 20px; border-radius: 15px; border-left: 6px solid var(--bright-green); }
+        .info-box b { color: var(--main-green); font-size: 0.9rem; display: block; text-transform: uppercase; margin-bottom: 5px; }
+
+        .flex-container { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+        .flex-image { flex: 1; min-width: 300px; }
+        .flex-image img { width: 100%; border-radius: 25px; border: 10px solid #e9f5ee; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .flex-text { flex: 1.5; min-width: 300px; }
+
+        h3 { color: var(--primary-green); font-size: 1.7rem; margin-bottom: 20px; display: flex; align-items: center; }
+        h3::before { content: "◈"; margin-right: 15px; color: var(--bright-green); }
+
+        ul { list-style: none; padding-left: 5px; }
+        li { margin-bottom: 12px; position: relative; padding-left: 25px; }
+        li::before { content: "✔"; position: absolute; left: 0; color: var(--bright-green); font-weight: bold; }
+
+        /* Style cho các bước tiến hành trong mục VI */
+        .step-list { margin: 25px 0; }
+        .step-point { 
+            background: #f0f7f4; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 15px; 
+            border-left: 5px solid var(--main-green);
+        }
+        .step-point strong { color: var(--primary-green); display: block; margin-bottom: 5px; }
+
+        .quote-box {
+            background: var(--primary-green);
+            color: white;
+            padding: 60px 10%;
+            border-radius: 40px;
+            text-align: center;
+            margin: 60px 0;
+            border: 4px dashed var(--bright-green);
+        }
+        .quote-content { font-size: clamp(1.1rem, 4vw, 1.6rem); font-style: italic; line-height: 2.2; }
+
+        footer { background: var(--primary-green); color: white; padding: 60px 20px; text-align: center; }
+
+        @media (max-width: 768px) {
+            header { height: 70vh; }
+            .flex-container, .info-layout { text-align: center; justify-content: center; }
+            ul { text-align: left; }
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p class="hero-sub">DỰ ÁN ĐẠI SỨ VĂN HÓA ĐỌC 2026</p>
+        <h1 class="hero-title">TUỔI THƠ DỮ DỘI</h1>
+        <p style="max-width: 700px; opacity: 0.9; font-style: italic;">"Sứ mệnh của tri thức và lòng dũng cảm trong kỷ nguyên số"</p>
+    </header>
+
+    <section>
+        <div class="section-header-bg" data-aos="fade-up">
+            <h2 class="section-title-custom">A. Thông tin chung</h2>
+        </div>
+        
+        <div class="card" data-aos="fade-up">
+            <div class="info-layout">
+                <div class="bia-sach-container">
+                    <img src="bia-sach.jpg" alt="Bìa sách Tuổi thơ dữ dội">
+                </div>
+                <div class="info-details">
+                    <div class="info-box"><b>Tên tác phẩm</b> Tuổi thơ dữ dội</div>
+                    <div class="info-box"><b>Tác giả</b> Phùng Quán</div>
+                    <div class="info-box"><b>Thể loại</b> Tiểu thuyết thiếu nhi – lịch sử – chiến tranh</div>
+                    <div class="info-box"><b>Nhà xuất bản</b> Kim Đồng (Tái bản nhiều lần)</div>
+                    <div class="info-box"><b>Quy mô</b> 2 Tập</div>
+                    <div class="info-box"><b>Giá tham khảo</b> 80.000 – 120.000 VNĐ/tập</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header-bg" data-aos="fade-up">
+            <h2 class="section-title-custom">B. Tác giả - Tác phẩm</h2>
+        </div>
+
+        <div class="card" data-aos="fade-right">
+            <h3>I. TÁC GIẢ: PHÙNG QUÁN</h3>
+            <div class="flex-container">
+                <div class="flex-image">
+                    <img src="tac-gia.jpg" alt="Nhà văn Phùng Quán">
+                </div>
+                <div class="flex-text">
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;"><strong>Phùng Quán (1932 - 1995)</strong> - Quê quán: Thừa Thiên Huế. Ông là nhà văn tiêu biểu của văn học Việt Nam hiện đại thế kỉ XX.</p>
+                    <strong>1. Con đường sáng tác</strong>
+                    <ul>
+                        <li>Tham gia cách mạng từ khi còn rất trẻ.</li>
+                        <li>Hoạt động văn nghệ trong quân đội, gắn bó mật thiết với chiến đấu dân tộc.</li>
+                        <li>Trải nghiệm thực tiễn chiến tranh là nguồn cảm hứng chủ đạo.</li>
+                    </ul>
+                    <strong>2. Phong cách nghệ thuật</strong>
+                    <ul>
+                        <li>Văn phong chân thực, giàu tính hiện thực và cảm xúc.</li>
+                        <li>Khắc họa phẩm chất đạo đức, lòng tự trọng và nhân cách con người.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h3>II. TÁC PHẨM (TẬP 1)</h3>
+            <p style="background: #f9f9f9; padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 6px solid var(--main-green);">
+                Tập 1 mở ra bối cảnh thành phố Huế trong những năm đầu kháng chiến chống Pháp. Nhân vật trung tâm là <strong>Mừng</strong> — một cậu bé mồ côi, gan dạ và giàu lòng tự trọng. Cùng với đồng đội trong đội thiếu niên trinh sát, Mừng học cách giữ bí mật, thực hiện nhiệm vụ liên lạc và đối mặt với hiểm nguy, từ đó nhận thức sâu sắc về trách nhiệm với Tổ quốc.
+            </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in">
+            <h3>III. GIÁ TRỊ NỘI DUNG VÀ NGHỆ THUẬT</h3>
+            <div class="flex-container">
+                <div style="flex:1">
+                    <h4 style="color: var(--main-green); margin-bottom: 15px;">Giá trị nội dung</h4>
+                    <ul>
+                        <li>Phản ánh chân thực hiện thực chiến tranh.</li>
+                        <li>Ca ngợi lòng yêu nước và tinh thần dũng cảm.</li>
+                        <li>Tôn vinh tình bạn và khát vọng sống.</li>
+                    </ul>
+                </div>
+                <div style="flex:1">
+                    <h4 style="color: var(--main-green); margin-bottom: 15px;">Giá trị nghệ thuật</h4>
+                    <ul>
+                        <li>Nhân vật sinh động, giàu cá tính.</li>
+                        <li>Kể chuyện hấp dẫn, giàu kịch tính.</li>
+                        <li>Ngôn ngữ giản dị, giàu cảm xúc hiện thực.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-aos="fade-up" style="background-color: #e9f5ee;">
+            <h3>IV. CẢM NHẬN CÁ NHÂN</h3>
+            <p>Khi đọc <i>Tuổi thơ dữ dội</i>, tôi không chỉ tiếp cận một tác phẩm văn học mà còn được bước vào một không gian lịch sử sống động. Những nhân vật nhỏ tuổi nhưng mang ý chí lớn lao đã khiến tôi nhận ra rằng lòng dũng cảm bắt nguồn từ tình yêu quê hương và ý thức trách nhiệm cộng đồng.</p>
+        </div>
+
+        <div class="quote-box" data-aos="flip-up">
+            <p class="quote-content">
+                “...Dù sống, dù chết, chúng ta, những chiến sĩ Vệ Quốc, nhất quyết làm tròn lời kêu gọi thiêng liêng của Chủ tịch Hồ Chí Minh: 'Hãy quyết tử cho TỔ QUỐC quyết sinh'. Nếu thế hệ chúng tôi chưa làm xong được sứ mệnh vĩ đại này, thì thế hệ các em phải nối tiếp xốc tới, hoàn thành cho bằng được.”
+            </p>
+            <p style="color: var(--gold); margin-top: 30px; font-weight: bold;">— TRÍCH ĐOẠN TIÊU BIỂU —</p>
+        </div>
+
+        <div class="section-header-bg" data-aos="fade-up">
+            <h2 class="section-title-custom" style="font-size: 1.5rem;">VI. Dự án đề xuất sáng kiến, giải pháp ứng dụng công nghệ, AI đối với phương thức đọc và lan tỏa tri thức trong cộng đồng</h2>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <p>Thực tế hiện nay cho thấy văn hóa đọc trong giới trẻ đang đối mặt với nhiều thách thức. Sự phát triển của mạng xã hội, video ngắn và các hình thức giải trí nhanh khiến thời gian dành cho sách ngày càng giảm. Nhiều học sinh cho rằng đọc sách mất thời gian hoặc khó tiếp cận. Nguyên nhân không phải vì sách thiếu giá trị, mà vì cách tiếp cận sách chưa phù hợp với thói quen của thế hệ số.</p>
+            
+            <p style="margin-top: 20px;">Từ thực tế đó, tôi đề xuất một sáng kiến mang tính cộng đồng mang tên: <strong>“Không gian Văn hóa đọc số dành cho học sinh”</strong>.</p>
+            
+            <p style="margin-top: 20px;">Nguyên nhân hình thành dự án xuất phát từ ba vấn đề chính: học sinh thiếu hứng thú đọc sách; thư viện truyền thống chưa đủ sức thu hút; và việc ứng dụng công nghệ vào văn hóa đọc còn hạn chế.</p>
+            
+            <h4 style="color: var(--main-green); margin-top: 30px; margin-bottom: 15px;">Cách tiến hành dự án gồm bốn bước cụ thể:</h4>
+            
+            <div class="step-list">
+                <div class="step-point">
+                    <strong>Thứ nhất</strong>
+                    Xây dựng một website giới thiệu sách, trong đó mỗi cuốn sách sẽ có một trang riêng gồm: thông tin tác giả, tóm tắt nội dung, ebook giới thiệu, sơ đồ tư duy trực quan và video thuyết trình. Người dùng chỉ cần quét mã QR đặt tại lớp học hoặc thư viện để truy cập.
+                </div>
+                <div class="step-point">
+                    <strong>Thứ hai</strong>
+                    Ứng dụng trí tuệ nhân tạo nhằm hỗ trợ người đọc: AI giúp tóm tắt nhanh nội dung sách, gợi ý đầu sách phù hợp với sở thích, chuyển văn bản thành audio để học sinh có thể “nghe sách” mọi lúc mọi nơi.
+                </div>
+                <div class="step-point">
+                    <strong>Thứ ba</strong>
+                    Xây dựng cộng đồng chia sẻ cảm nhận đọc sách trực tuyến, nơi học sinh đăng bài giới thiệu sách, bình chọn sách yêu thích và tham gia thử thách đọc sách theo tháng.
+                </div>
+                <div class="step-point">
+                    <strong>Thứ tư</strong>
+                    Kết hợp hoạt động ngoại khóa tại trường học như “Ngày hội đọc sách số”, triển lãm mã QR sách và cuộc thi giới thiệu sách bằng video ngắn.
+                </div>
+            </div>
+
+            <p style="background: #e9f5ee; padding: 25px; border-radius: 15px; border-left: 6px solid var(--bright-green);">
+                <strong>Kết quả dự đoán:</strong> Sau 6 tháng triển khai, ít nhất 60–70% học sinh trong trường có thể tiếp cận nền tảng đọc sách trực tuyến; số lượt truy cập website đạt khoảng 3.000–5.000 lượt; mỗi tháng có tối thiểu 100 lượt chia sẻ cảm nhận sách. Quan trọng hơn, thói quen đọc sách sẽ dần hình thành một cách tự nhiên thay vì mang tính bắt buộc.
+            </p>
+
+            <p style="margin-top: 25px;">
+                Về tổng quan, mô hình này có thể phát triển thành một dự án cộng đồng, kết nối giữa học sinh, thư viện, giáo viên và công nghệ. Khi mỗi trường học đều có một không gian đọc sách số, văn hóa đọc sẽ không còn giới hạn trong thư viện mà trở thành một phần của đời sống học đường hiện đại.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <div class="flex-container">
+                <div style="flex:1">
+                    <h3>VII. LAN TỎA VĂN HÓA ĐỌC</h3>
+                    <ul>
+                        <li>Khơi dậy hứng thú đọc sách trong giới trẻ.</li>
+                        <li>Giúp người đọc hiểu hơn về lịch sử dân tộc.</li>
+                    </ul>
+                </div>
+                <div style="flex:1">
+                    <h3>VIII. Ý TƯỞNG WEB & QR</h3>
+                    <p>Kết hợp văn hóa truyền thống với công nghệ. Cuốn sách không còn giới hạn ở thư viện mà có thể tiếp cận mọi nơi qua mã QR.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <h4 style="color: var(--primary-green); margin-bottom: 20px;">Sơ đồ hệ thống hóa nội dung</h4>
+                <img src="so-do.jpg" alt="Sơ đồ tư duy" style="max-width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="color: var(--gold); margin-bottom: 20px;">Đại sứ Văn hóa đọc - 2026</h2>
+        <p>"Khi một người trẻ cầm lên một cuốn sách, đó là bước đầu tiên xây dựng tương lai."</p>
+        <p style="margin-top: 20px; opacity: 0.7;">Xin trân trọng cảm ơn Ban Giám khảo và các bạn!</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+    </script>
+</body>
+</html>
